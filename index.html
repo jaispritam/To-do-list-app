@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <section class="container">
+      <div class="heading">
+        <img class="heading__img" src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/756881/laptop.svg" />
+        <h1 class="heading__title">To-Do List</h1>
+      </div>
+      <form class="form">
+        <div>
+          <label class="form__label" for="todo">~ Today I need to ~</label>
+          <input class="form__input" type="text" id="todo" name="to-do" size="30" required>
+          <button class="button"><span>Submit</span></button>
+        </div>
+      </form>
+      <ul class="toDoList"></ul>
+    </section>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        (() => {
+          let toDoListArray = [];
+          const form = document.querySelector(".form");
+          const input = form.querySelector(".form__input");
+          const ul = document.querySelector(".toDoList");
+
+          form.addEventListener('submit', e => {
+            e.preventDefault();
+            const itemId = String(Date.now());
+            const toDoItem = input.value.trim();
+            if (!toDoItem) return;
+            addItemToDOM(itemId, toDoItem);
+            addItemToArray(itemId, toDoItem);
+            input.value = '';
+          });
+
+          ul.addEventListener('click', e => {
+            const id = e.target.getAttribute('data-id');
+            if (!id) return;
+            removeItemFromDOM(id);
+            removeItemFromArray(id);
+          });
+
+          function addItemToDOM(itemId, toDoItem) {
+            const li = document.createElement('li');
+            li.setAttribute("data-id", itemId);
+            li.innerText = toDoItem;
+            ul.appendChild(li);
+          }
+
+          function addItemToArray(itemId, toDoItem) {
+            toDoListArray.push({ itemId, toDoItem });
+            console.log(toDoListArray);
+          }
+
+          function removeItemFromDOM(id) {
+            const li = document.querySelector(`[data-id="${id}"]`);
+            ul.removeChild(li);
+          }
+
+          function removeItemFromArray(id) {
+            toDoListArray = toDoListArray.filter(item => item.itemId !== id);
+            console.log(toDoListArray);
+          }
+        })();
+      });
+    </script>
+  </body>
+</html>
